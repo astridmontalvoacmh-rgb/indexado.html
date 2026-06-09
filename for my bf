@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felices 6 Meses 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0f1020,#1a1b3a,#2d1e4f,#111827);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:.2;}
+    50%{opacity:1;}
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:22px;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.container{
+    position:relative;
+    cursor:pointer;
+}
+
+.envelope{
+    position:relative;
+    width:340px;
+    height:220px;
+    background:#ff9ecb;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-bottom:110px solid #ffb6d8;
+    top:0;
+    z-index:1;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #ff78b4;
+    transform-origin:top;
+    transition:1s;
+    z-index:4;
+}
+
+.letter{
+    position:absolute;
+    left:15px;
+    top:15px;
+    width:310px;
+    height:190px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    overflow:auto;
+    transition:1.2s;
+    z-index:2;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.container.open .flap{
+    transform:rotateX(180deg);
+}
+
+.container.open .letter{
+    transform:translateY(-260px);
+    height:500px;
+}
+
+.letter h2{
+    text-align:center;
+    color:#ff5fa2;
+    margin-bottom:15px;
+}
+
+.letter p{
+    color:#555;
+    line-height:1.7;
+    text-align:center;
+    font-size:15px;
+}
+
+.counter{
+    margin-top:20px;
+    text-align:center;
+    background:#ffe7f2;
+    padding:12px;
+    border-radius:12px;
+}
+
+.counter h3{
+    color:#ff5fa2;
+    margin-bottom:5px;
+}
+
+.hint{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    bottom:-40px;
+    color:white;
+    font-size:15px;
+}
+
+::-webkit-scrollbar{
+    width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff9ecb;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="hearts"></div>
+
+<div class="container" onclick="openLetter()">
+    <div class="envelope">
+
+        <div class="flap"></div>
+
+        <div class="letter">
+
+            <h2>felices 6 meses 💌</h2>
+
+            <p>
+                quién diría que ya han pasado 6 meses desde que comenzamos este camino juntos.
+                sinceramente, una de las cosas que más agradezco de nuestra relación es lo cómoda y feliz que me siento contigo.
+                <br><br>
+                contigo he encontrado un lugar seguro donde puedo ser yo misma, sin miedo a mostrar mis pensamientos, mis emociones y hasta mis momentos más vulnerables.
+                me encanta que podamos compartir tantas cosas, desde conversaciones simples hasta momentos que terminan convirtiéndose en recuerdos especiales.
+                <br><br>
+                gracias por tu paciencia, por tu cariño, por cada detalle y por cada instante que me has regalado durante estos meses.
+                me haces sentir acompañada, escuchada y querida de una manera que valoro muchísimo.
+                <br><br>
+                tal vez no somos perfectos, pero cada día que pasa me siento agradecida de poder compartir mi tiempo contigo y de seguir construyendo esta historia a tu lado.
+                <br><br>
+                espero que estos 6 meses sean solo una pequeña parte de todo lo bonito que aún nos queda por vivir juntos.
+                <br><br>
+                te amo muchísimo. 💗
+            </p>
+
+            <div class="counter">
+                <h3>⏳ nuestro tiempo juntos</h3>
+                <p>6 meses de amor, risas y recuerdos ♡</p>
+            </div>
+
+            <p style="margin-top:15px;">
+                con amor,<br>
+                astrid ♡
+            </p>
+
+        </div>
+    </div>
+
+    <div class="hint">
+        💌 haz clic en el sobre
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.querySelector('.container').classList.toggle('open');
+}
+
+const starsContainer = document.querySelector('.stars');
+
+for(let i=0;i<120;i++){
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random()*100 + '%';
+    star.style.top = Math.random()*100 + '%';
+    star.style.animationDelay = Math.random()*3 + 's';
+    starsContainer.appendChild(star);
+}
+
+function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random()*4) + 's';
+
+    document.querySelector('.hearts').appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html>
